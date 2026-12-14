@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react'
-import SearchForm from './components/SearchForm'
-import ProductList from './components/ProductList'
-import RequestState from './components/RequestState'
+import { Route, Routes } from 'react-router-dom'
+import Navigation from './components/Navigation'
+import CatalogPage from './pages/CatalogPage'
+import FavoritesPage from './pages/FavoritesPage'
+import NotFoundPage from './pages/NotFoundPage'
+import ProductPage from './pages/ProductPage'
 import type { Product, ProductsResponse, ProductsState } from './types'
 
 const PRODUCTS_URL = 'https://dummyjson.com/products?limit=30'
-const EMPTY_PRODUCTS: Product[] = []
 
 export default function App() {
   const [request, setRequest] = useState<ProductsState>({ status: 'loading' })
-  const [query, setQuery] = useState('')
+  const [favoriteIds, setFavoriteIds] = useState<ReadonlySet<number>>(() => new Set())
 
   useEffect(() => {
     const controller = new AbortController()
@@ -36,16 +38,34 @@ export default function App() {
     return () => controller.abort()
   }, [])
 
-  const products = request.status === 'success' ? request.products : EMPTY_PRODUCTS
-  const results = products.filter(product => product.title.toLowerCase().includes(query))
+  function toggleFavorite(id: number) {
+    setFavoriteIds(current => {
+      const next = new Set(current)
+      if (next.has(id)) {
+        next.delete(id)
+      } else {
+        next.add(id)
+      }
+      return next
+    })
+  }
+
+  const favorites: Product[] = request.status === 'success'
+    ? request.products.filter(product => favoriteIds.has(product.id))
+    : []
+  const favoriteControls = { favoriteIds, onToggleFavorite: toggleFavorite }
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-12">
-      <h1 className="mb-6 text-4xl font-semibold tracking-tight sm:text-5xl">Каталог товаров</h1>
-      <SearchForm onSearch={setQuery} />
-      {request.status === 'success'
-        ? <ProductList products={results} />
-        : <RequestState status={request.status} />}
-    </main>
+    <>
+      <Navigation favoriteCount={favoriteIds.size} />
+      <main className="mx-auto max-w-5xl px-4 py-6">
+        <Routes>
+          <Route path="/" element={<CatalogPage request={request} {...favoriteControls} />} />
+          <Route path="/favorites" element={<FavoritesPage products={favorites} {...favoriteControls} />} />
+          <Route path="/products/:id" element={<ProductPage request={request} />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+    </>
   )
 }

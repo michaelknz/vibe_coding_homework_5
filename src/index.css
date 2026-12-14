@@ -1,13 +1,19 @@
 @import "tailwindcss";
 
-body {
-  margin: 0;
-  font-family: ui-sans-serif, system-ui, sans-serif;
-  background-color: #f7f6f0;
-  color: #23332a;
-}
+@layer base {
+  body {
+    @apply text-gray-900;
+  }
 
-:focus-visible {
-  outline: 2px solid #aa5a2a;
-  outline-offset: 3px;
+  h1 {
+    @apply mb-5 text-2xl font-semibold;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue-700;
+  }
 }

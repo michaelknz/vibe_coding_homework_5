@@ -33,11 +33,11 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} role="search" className="mb-7 max-w-2xl">
-      <label htmlFor="product-search" className="mb-2 block text-sm font-medium">
+    <form onSubmit={handleSubmit} role="search" className="mb-6 max-w-xl">
+      <label htmlFor="product-search" className="sr-only">
         Название товара
       </label>
-      <div className="flex flex-wrap gap-2 sm:flex-nowrap">
+      <div className="flex flex-wrap gap-2">
         <input
           id="product-search"
           type="search"
@@ -45,13 +45,13 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
           onChange={event => setValue(event.target.value)}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'search-error' : undefined}
-          placeholder="Например, mascara"
-          className="min-w-0 basis-full rounded-full border border-stone-300 bg-white px-4 py-2.5 sm:flex-1"
+          placeholder="Название товара"
+          className="min-w-0 flex-1 rounded border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-500"
         />
-        <button type="submit" className="rounded-full bg-[#233e31] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#345543]">
+        <button type="submit" className="rounded bg-blue-700 px-4 py-2 text-sm font-medium text-white hover:bg-blue-800">
           Найти
         </button>
-        <button type="button" onClick={resetSearch} className="rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold hover:bg-stone-200">
+        <button type="button" onClick={resetSearch} className="px-1 text-sm text-gray-600 hover:underline">
           Сбросить
         </button>
       </div>

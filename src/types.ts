@@ -13,3 +13,8 @@ export type ProductsState =
   | { status: 'loading' }
   | { status: 'error' }
   | { status: 'success'; products: Product[] }
+
+export interface FavoritesControls {
+  favoriteIds: ReadonlySet<number>
+  onToggleFavorite: (id: number) => void
+}
